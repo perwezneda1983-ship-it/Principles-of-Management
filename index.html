@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principles of Management - Day 1</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #3b82f6;
+            --card-bg: #1e293b;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden;
+        }
+
+        /* Presentation Container */
+        #presentation-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Slide Styling */
+        .slide {
+            position: absolute;
+            width: 80%;
+            max-width: 1000px;
+            height: 75%;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            border-top: 6px solid var(--accent-color);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+            z-index: 10;
+        }
+
+        /* Typography */
+        h1 {
+            color: var(--accent-color);
+            font-size: 3em;
+            margin-bottom: 0.2em;
+            text-align: center;
+        }
+        
+        h2 {
+            color: #60a5fa;
+            font-size: 2.2em;
+            margin-bottom: 1em;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        /* Controls */
+        #controls {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #2563eb;
+        }
+
+        button:disabled {
+            background-color: #475569;
+            cursor: not-allowed;
+        }
+
+        #slide-counter {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #94a3b8;
+        }
+
+        /* Special Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .box {
+            background: #334155;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+        
+        <div class="slide active">
+            <div style="margin: auto; text-align: center;">
+                <h1>Principles of Management</h1>
+                <p style="font-size: 1.5em; color: #94a3b8;">Day 1: Foundations, Planning, and Organizing</p>
+                <p style="margin-top: 40px;">A Comprehensive Crash Course</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Agenda for Day 1</h2>
+            <ul>
+                <li><strong>Module 1:</strong> Introduction to Management & Managerial Roles</li>
+                <li><strong>Module 2:</strong> The History & Evolution of Management</li>
+                <li><strong>Module 3:</strong> Planning & Strategic Decision-Making</li>
+                <li><strong>Module 4:</strong> Organizing & Structural Foundations</li>
+            </ul>
+            <p>Today is about setting the blueprint. We will learn how to set goals and build the organizational framework required to achieve them.</p>
+        </div>
+
+        <div class="slide">
+            <h2>What is Management?</h2>
+            <p>Management is the coordination and administration of tasks to achieve a goal. Such administration activities include setting the organization’s strategy and coordinating the efforts of staff to accomplish these objectives through the application of available resources.</p>
+            <div class="box" style="margin-top: 30px;">
+                <p><em>"Management is the art of getting things done through and with people in formally organized groups."</em> - Harold Koontz</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Efficiency vs. Effectiveness</h2>
+            <p>A great manager must balance both:</p>
+            <div class="grid-2">
+                <div class="box">
+                    <h3 class="highlight">Efficiency (The Means)</h3>
+                    <p>Doing things right. It is about getting the most output from the least amount of inputs. Minimizing resource waste (time, money, materials).</p>
+                </div>
+                <div class="box">
+                    <h3 class="highlight">Effectiveness (The Ends)</h3>
+                    <p>Doing the right things. It is about completing activities so that organizational goals are attained. High effectiveness means hitting the target.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>The Four Functions of Management (POLC)</h2>
+            <p>The foundation of managerial execution:</p>
+            <ul>
+                <li><span class="highlight">Planning:</span> Defining goals, establishing strategy, and developing sub-plans to coordinate activities.</li>
+                <li><span class="highlight">Organizing:</span> Determining what needs to be done, how it will be done, and who is to do it.</li>
+                <li><span class="highlight">Leading:</span> Directing and motivating all involved parties and resolving conflicts.</li>
+                <li><span class="highlight">Controlling:</span> Monitoring activities to ensure they are accomplished as planned.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Mintzberg’s Managerial Roles (Part 1)</h2>
+            <p>Henry Mintzberg identified 10 roles managers play, categorized into three groups. First is <strong>Interpersonal Roles</strong>:</p>
+            <ul>
+                <li><strong>Figurehead:</strong> Symbolic head; required to perform a number of routine duties of a legal or social nature.</li>
+                <li><strong>Leader:</strong> Responsible for the motivation and direction of employees.</li>
+                <li><strong>Liaison:</strong> Maintains a network of outside contacts who provide favors and information.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Mintzberg’s Managerial Roles (Part 2)</h2>
+            <div class="grid-2">
+                <div>
+                    <h3 class="highlight">Informational Roles</h3>
+                    <ul>
+                        <li><strong>Monitor:</strong> Receives wide variety of info.</li>
+                        <li><strong>Disseminator:</strong> Transmits info to organizational members.</li>
+                        <li><strong>Spokesperson:</strong> Transmits info to outsiders on organization's plans.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="highlight">Decisional Roles</h3>
+                    <ul>
+                        <li><strong>Entrepreneur:</strong> Searches organization and environment for opportunities.</li>
+                        <li><strong>Disturbance Handler:</strong> Responsible for corrective action.</li>
+                        <li><strong>Resource Allocator:</strong> Makes or approves significant organizational decisions.</li>
+                        <li><strong>Negotiator:</strong> Represents the organization at major negotiations.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>History: Scientific Management</h2>
+            <p><strong>Frederick Winslow Taylor (1856-1915)</strong> is the "Father of Scientific Management."</p>
+            <ul>
+                <li>Focused on improving economic efficiency, especially labor productivity.</li>
+                <li>Believed in finding the "one best way" to do a job using scientific methods rather than rule-of-thumb.</li>
+                <li>Introduced time and motion studies.</li>
+                <li>Emphasized matching workers to jobs based on capability and motivation, and monitoring worker performance.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>History: Administrative Theory</h2>
+            <p><strong>Henri Fayol (1841-1925)</strong> focused on the entire organization rather than just the individual worker.</p>
+            <ul>
+                <li>First to identify the specific management functions of planning, organizing, leading, and controlling.</li>
+                <li>Developed 14 Principles of Management that are still widely taught today.</li>
+                <li>Believed management was an activity common to all human undertakings (business, government, home).</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Fayol’s 14 Principles (Key Highlights)</h2>
+            <div class="grid-2">
+                <ul style="font-size: 1em;">
+                    <li><strong>Division of Work:</strong> Specialization increases output.</li>
+                    <li><strong>Authority:</strong> Managers must be able to give orders.</li>
+                    <li><strong>Discipline:</strong> Employees must obey rules.</li>
+                    <li><strong>Unity of Command:</strong> One employee, one boss.</li>
+                    <li><strong>Unity of Direction:</strong> One plan for a group with the same objective.</li>
+                    <li><strong>Subordination:</strong> Group interests over individual interests.</li>
+                    <li><strong>Remuneration:</strong> Fair pay for workers.</li>
+                </ul>
+                <ul style="font-size: 1em;">
+                    <li><strong>Centralization:</strong> The degree to which subordinates are involved in decision making.</li>
+                    <li><strong>Scalar Chain:</strong> Line of authority from top to bottom.</li>
+                    <li><strong>Order:</strong> People and materials in the right place at the right time.</li>
+                    <li><strong>Equity:</strong> Managers should be kind and fair.</li>
+                    <li><strong>Stability of Tenure:</strong> Low turnover is efficient.</li>
+                    <li><strong>Initiative:</strong> Allowing employees to originate plans.</li>
+                    <li><strong>Esprit de Corps:</strong> Promoting team spirit.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>History: Bureaucratic Management</h2>
+            <p><strong>Max Weber (1864-1920)</strong> developed a theory of authority structures and relations based on an ideal type of organization he called a bureaucracy.</p>
+            <ul>
+                <li><strong>Division of Labor:</strong> Jobs broken down into simple, routine, and well-defined tasks.</li>
+                <li><strong>Authority Hierarchy:</strong> Positions organized in a hierarchy with a clear chain of command.</li>
+                <li><strong>Formal Selection:</strong> People selected for jobs based on technical qualifications.</li>
+                <li><strong>Formal Rules:</strong> System of written rules and standard operating procedures.</li>
+                <li><strong>Impersonality:</strong> Uniform application of rules and controls, not according to personalities.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Deep Dive: Planning</h2>
+            <p>Planning involves defining the organization's goals, establishing strategies for achieving those goals, and developing plans to integrate and coordinate work activities.</p>
+            <div class="box">
+                <h3 style="margin-top: 0;">Why do managers plan?</h3>
+                <ul>
+                    <li>Provides direction to managers and non-managers.</li>
+                    <li>Reduces uncertainty by forcing managers to look ahead.</li>
+                    <li>Minimizes waste and redundancy.</li>
+                    <li>Establishes the goals or standards used in controlling.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Vision vs. Mission Statements</h2>
+            <div class="grid-2">
+                <div class="box">
+                    <h3 class="highlight">Vision Statement</h3>
+                    <p><strong>The "Future"</strong><br>Outlines what the organization wants to be, or how it wants the world in which it operates to be (an idealized view of the world). It is a long-term source of inspiration.</p>
+                    <p><em>Example (Disney): "To make people happy."</em></p>
+                </div>
+                <div class="box">
+                    <h3 class="highlight">Mission Statement</h3>
+                    <p><strong>The "Present"</strong><br>Defines the fundamental purpose of an organization or an enterprise, briefly describing why it exists and what it does to achieve its vision.</p>
+                    <p><em>Example (Disney): "To entertain, inform and inspire people around the globe..."</em></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Types of Planning</h2>
+            <ul>
+                <li><span class="highlight">Strategic Planning (Top Management):</span> Long-term planning (3-5+ years). Establishing overall objectives, positioning the organization within its environment.</li>
+                <li><span class="highlight">Tactical Planning (Middle Management):</span> Medium-term planning (1-3 years). Specifies how the organization will implement the strategic plan. Focuses on specific functional areas (Marketing, HR, Finance).</li>
+                <li><span class="highlight">Operational Planning (First-Line Management):</span> Short-term planning (daily, weekly, up to 1 year). Day-to-day execution of the tactical plans. Highly detailed.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>SWOT Analysis</h2>
+            <p>A strategic planning technique used to help a person or organization identify strengths, weaknesses, opportunities, and threats related to business competition or project planning.</p>
+            <div class="grid-2">
+                <div class="box" style="border-top: 4px solid #4ade80;">
+                    <strong>Strengths (Internal)</strong><br>What does your organization do well? What unique resources do you have?
+                </div>
+                <div class="box" style="border-top: 4px solid #f87171;">
+                    <strong>Weaknesses (Internal)</strong><br>What could you improve? Where do you have fewer resources than others?
+                </div>
+                <div class="box" style="border-top: 4px solid #60a5fa;">
+                    <strong>Opportunities (External)</strong><br>What trends could you take advantage of? How can you turn strengths into opportunities?
+                </div>
+                <div class="box" style="border-top: 4px solid #fbbf24;">
+                    <strong>Threats (External)</strong><br>What is your competition doing? What threats do your weaknesses expose you to?
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Setting SMART Goals</h2>
+            <p>Goals must be actionable to be effective. The SMART framework ensures clarity:</p>
+            <ul>
+                <li><span class="highlight">S - Specific:</span> Clear and unambiguous. (e.g., "Increase market share in North America")</li>
+                <li><span class="highlight">M - Measurable:</span> Quantifiable to track progress. (e.g., "by 15%")</li>
+                <li><span class="highlight">A - Achievable:</span> Realistic given current resources and constraints.</li>
+                <li><span class="highlight">R - Relevant:</span> Aligns with broader corporate objectives.</li>
+                <li><span class="highlight">T - Time-bound:</span> Has a clear deadline. (e.g., "by the end of Q4 2026")</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Deep Dive: Organizing</h2>
+            <p>Once plans are made, managers must organize resources to execute them. Organizing is arranging and structuring work to accomplish organizational goals.</p>
+            <h3>Key Purposes of Organizing:</h3>
+            <ul>
+                <li>Divides work into specific jobs and departments.</li>
+                <li>Assigns tasks and responsibilities associated with individual jobs.</li>
+                <li>Coordinates diverse organizational tasks.</li>
+                <li>Establishes relationships among individuals, groups, and departments.</li>
+                <li>Establishes formal lines of authority.</li>
+                <li>Allocates and deploys organizational resources.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Chain of Command & Span of Control</h2>
+            <div class="grid-2">
+                <div>
+                    <h3 class="highlight">Chain of Command</h3>
+                    <p>The continuous line of authority that extends from upper levels of an organization to the lowest levels of the organization—clarifies who reports to whom.</p>
+                </div>
+                <div>
+                    <h3 class="highlight">Span of Control</h3>
+                    <p>The number of employees a manager can efficiently and effectively manage. <em>Wider spans</em> mean fewer levels of management (flat structure). <em>Narrow spans</em> mean more levels (tall structure).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Centralization vs. Decentralization</h2>
+            <p>This determines where decision-making authority lives within the organization structure.</p>
+            <div class="box" style="margin-bottom: 20px;">
+                <span class="highlight">Centralization:</span> The degree to which decision-making is concentrated at upper levels of the organization. (Top-down approach. Good for consistency).
+            </div>
+            <div class="box">
+                <span class="highlight">Decentralization:</span> The degree to which lower-level employees provide input or actually make decisions. (Empowers employees, speeds up local action).
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Common Organizational Structures</h2>
+            <ul>
+                <li><strong>Simple Structure:</strong> Low departmentalization, wide spans of control, centralized authority, little formalization (Startups).</li>
+                <li><strong>Functional Structure:</strong> Groups together similar or related occupational specialties (e.g., Marketing Dept, HR Dept).</li>
+                <li><strong>Divisional Structure:</strong> Made up of separate, semi-autonomous units or divisions based on product, geography, or customer.</li>
+                <li><strong>Matrix Structure:</strong> Assigns specialists from different functional departments to work on one or more projects (Dual chain of command).</li>
+            </ul>
+            <h3 style="text-align: center; margin-top: 30px; color: #4ade80;">End of Day 1 Content. Get ready for Day 2: Leading & Controlling!</h3>
+        </div>
+
+    </div>
+
+    <div id="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)" disabled>Previous</button>
+        <div id="slide-counter">1 / 20</div>
+        <button id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const counter = document.getElementById('slide-counter');
+
+        function updateControls() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+            counter.innerText = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide += direction;
+            
+            // Boundary checks
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+            
+            slides[currentSlide].classList.add('active');
+            updateControls();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSlide < slides.length - 1) {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                changeSlide(-1);
+            }
+        });
+    </script>
+</body>
+</html>
+
+```
